@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kaskuy Web
 
-## Getting Started
+Aplikasi kasir/POS, manajemen stok, pencatatan keuangan, utang-piutang, laporan, dan AI Business Advisor untuk toko kecil dan menengah.
 
-First, run the development server:
+## Stack
+
+- Next.js App Router
+- TypeScript strict
+- Tailwind CSS v4
+- Supabase PostgreSQL
+- Supabase Auth
+- Supabase Storage
+- Supabase Row Level Security
+- Supabase CLI (migrations, seed, type generation, database test)
+- PostgreSQL Function/RPC untuk transaksi bisnis atomik
+
+## Requirements
+
+- Node.js >= 20.9.0
+- npm (versi sesuai Node.js)
+- Supabase CLI (untuk local database development — akan dikonfigurasi pada tahap berikutnya)
+
+## Memulai
 
 ```bash
+# Clone repository
+git clone <repository-url>
+cd kaskuy-web
+
+# Install dependencies
+npm install
+
+# Copy environment variables
+cp .env.example .env.local
+
+# Isi .env.local dengan credential Supabase:
+#   NEXT_PUBLIC_SUPABASE_URL=
+#   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+
+# Jalankan development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Script yang tersedia
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Perintah | Deskripsi |
+|----------|-----------|
+| `npm run dev` | Menjalankan development server Next.js |
+| `npm run build` | Production build |
+| `npm run start` | Menjalankan production server |
+| `npm run lint` | Menjalankan ESLint |
+| `npm run typecheck` | TypeScript type checking (`tsc --noEmit`) |
 
-## Learn More
+## Struktur dokumentasi
 
-To learn more about Next.js, take a look at the following resources:
+```text
+docs/
+├── plans/
+│   └── 001-foundation.md      # Rencana fondasi project
+├── 02-ui-guidelines.md         # Panduan design system dan UI
+├── 03-architecture.md          # Arsitektur aplikasi
+├── 04-database.md              # Dokumentasi database dan schema
+└── 05-erd.md                   # Entity Relationship Diagram
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Deskripsi |
+|----------|-----------|
+| `NEXT_PUBLIC_SUPABASE_URL` | URL project Supabase (publishable) |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Anon/publishable key Supabase |
 
-## Deploy on Vercel
+Jangan commit file `.env` atau `.env.local`. Gunakan `.env.example` sebagai template.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tahap berikutnya
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Setup Supabase local (`npx supabase init`)
+- Migration database awal
+- Implementasi autentikasi (Supabase Auth)
+- Row Level Security
+- Profil dan membership toko
+
+## Aturan untuk AI agent
+
+Baca [`AGENTS.md`](./AGENTS.md) sebelum menulis kode.
+
+Stack wajib: Supabase. Prisma, Firebase, Auth.js, Clerk, dan ORM lain tidak boleh digunakan.
